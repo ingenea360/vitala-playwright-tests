@@ -6,7 +6,7 @@ Dos escenarios automatizados con **Playwright y TypeScript** sobre una página H
 
 ## Escenarios incluidos
 - **CP-04:** Congelación normal en el límite exacto de 60 días (valida aprobación y nueva fecha de vencimiento).
-- **CP-05:** Rechazo cuando un afiliado con 60 días congelados en el año pide 31 días más y supera el tope de 90 días.
+- **CP-09:** Membresía inactiva o con pagos pendientes, el afiliado vencido o en mora intenta congelar desde la web y también directo contra el servicio, debe rechazarse en ambos lados.
 
 ## Requisitos
 - Node.js 18 o superior
