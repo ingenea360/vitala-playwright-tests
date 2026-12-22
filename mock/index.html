@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vitala - Congelar membresía</title>
+</head>
+<body>
+  <h1>Vitala - Congelar membresía</h1>
+
+  <form id="form-congelacion">
+    <label>Estado membresía:
+      <select id="estadoMembresia">
+        <option value="ACTIVA">ACTIVA</option>
+        <option value="INACTIVA">INACTIVA</option>
+      </select>
+    </label><br /><br />
+
+    <label>
+      <input type="checkbox" id="tienePagosPendientes" /> Tiene pagos pendientes
+    </label><br /><br />
+
+    <label>Días ya congelados este año:
+      <input type="number" id="diasCongeladosAnio" value="0" />
+    </label><br /><br />
+
+    <label>Días a congelar:
+      <input type="number" id="diasSolicitados" value="15" />
+    </label><br /><br />
+
+    <label>Fecha de vencimiento actual:
+      <input type="date" id="fechaVencimientoActual" value="2026-03-01" />
+    </label><br /><br />
+
+    <button type="submit" id="btnConfirmar">Confirmar</button>
+  </form>
+
+  <div id="resultado" style="margin-top: 20px;">
+    <p id="estadoRespuesta"></p>
+    <p id="mensajeRespuesta"></p>
+    <p id="nuevaFecha"></p>
+  </div>
+
+  <script>
+    function sumarDias(fechaStr, dias) {
+      const [y, m, d] = fechaStr.split('-').map(Number);
+      const fecha = new Date(Date.UTC(y, m - 1, d));
+      fecha.setUTCDate(fecha.getUTCDate() + dias);
+      return fecha.toISOString().split('T')[0];
+    }
+
+    document.getElementById('form-congelacion').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const estado = document.getElementById('estadoMembresia').value;
+      const mora = document.getElementById('tienePagosPendientes').checked;
+      const diasAnio = Number(document.getElementById('diasCongeladosAnio').value);
+      const dias = Number(document.getElementById('diasSolicitados').value);
+      const fechaActual = document.getElementById('fechaVencimientoActual').value;
+
+      const estadoEl = document.getElementById('estadoRespuesta');
+      const mensajeEl = document.getElementById('mensajeRespuesta');
+      const fechaEl = document.getElementById('nuevaFecha');
+      fechaEl.textContent = '';
+
+      if (estado !== 'ACTIVA' || mora) {
+        estadoEl.textContent = 'RECHAZADA';
+        mensajeEl.textContent = 'Solo pueden congelar afiliados activos y sin pagos pendientes';
+      } else if (dias < 7 || dias > 60) {
+        estadoEl.textContent = 'RECHAZADA';
+        mensajeEl.textContent = 'La congelación normal debe durar entre 7 y 60 días';
+      } else if (diasAnio + dias > 90) {
+        estadoEl.textContent = 'RECHAZADA';
+        mensajeEl.textContent = 'Superaste el máximo de 90 días congelados al año';
+      } else {
+        estadoEl.textContent = 'APROBADA';
+        mensajeEl.textContent = 'Congelación programada';
+        fechaEl.textContent = sumarDias(fechaActual, dias);
+      }
+    });
+  </script>
+</body>
+</html>

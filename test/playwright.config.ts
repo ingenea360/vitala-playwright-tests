@@ -1,0 +1,14 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  reporter: 'html',
+  use: {
+    browserName: 'chromium',
+    headless: false,
+    launchOptions: {
+      slowMo: 700,
+    },
+    screenshot: 'on',
+  },
+});
